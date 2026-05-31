@@ -118,6 +118,8 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 2rem
 .sim-metric-val.red{color:var(--red);}
 .sim-metric-lbl{font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;}
 .sim-explanation{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;font-size:13px;color:var(--muted);line-height:1.9;margin-top:1.8rem;}
+.brazil-sim-metric-anim{opacity:0;transform:translateY(22px);transition:opacity 0.38s ease,transform 0.38s ease;}
+.brazil-sim-metric-anim.visible{opacity:1;transform:translateY(0);}
 footer{background:#000;border-top:1px solid var(--border);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
 .ft-logo{display:flex;align-items:center;gap:8px;}
 .ft-slogan{font-size:11px;color:var(--muted);margin-top:3px;}
@@ -203,10 +205,10 @@ footer{background:#000;border-top:1px solid var(--border);padding:1.5rem 2rem;di
     <button class="btn-red" onclick="document.getElementById('races-sec').scrollIntoView({behavior:'smooth'})">Races</button>
   </div>
   <div class="hero-stats">
-    <div><div class="stat-val" id="stat-races">1</div><div class="stat-label">Race Analyzed</div></div>
-    <div><div class="stat-val">62</div><div class="stat-label">Laps of Data</div></div>
-    <div><div class="stat-val">10,000</div><div class="stat-label">Simulations Run</div></div>
-    <div><div class="stat-val">2</div><div class="stat-label">Drivers Analyzed</div></div>
+    <div><div class="stat-val" id="stat-races">2</div><div class="stat-label">Races Analyzed</div></div>
+    <div><div class="stat-val">131</div><div class="stat-label">Laps of Data</div></div>
+    <div><div class="stat-val">20,000</div><div class="stat-label">Simulations Run</div></div>
+    <div><div class="stat-val">4</div><div class="stat-label">Drivers Analyzed</div></div>
   </div>
 </div>
 
@@ -285,6 +287,19 @@ var SAI_LAPS = [103.309,101.383,100.962,100.580,100.551,100.113,100.178,100.503,
 var VER_LAPS = [109.827,101.596,101.510,101.143,101.308,101.313,100.423,100.177,100.264,100.408,100.423,100.602,100.693,100.633,100.206,100.390,100.481,100.464,100.746,118.294,null,149.966,103.346,101.971,100.700,100.244,101.180,101.431,100.437,100.326,100.247,100.033,100.087,100.378,100.266,100.372,100.224,100.610,101.173,108.808,119.248,97.713,116.357,137.522,104.939,97.570,98.090,98.333,97.085,99.006,97.144,96.835,97.132,98.196,96.899,97.519,99.299,96.912,96.748,96.758,96.575,98.197];
 var VER_POS  = [10,9,9,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,6,2,2,3,4,4,4,5,6,6,6,6,6,6,6,6,6,6,6,6,6,15,15,13,12,11,11,10,9,9,8,8,8,8,7,7,7,6,6,6,6,6,5];
 
+// ─── BRAZIL 2024 DATA ─────────────────────────────────────────────────────────
+var brazilData = {
+  ver_laps:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69],
+  ver_times:[99.161,87.134,86.24,86.702,85.394,84.311,84.342,84.657,84.778,84.015,84.156,83.43,84.512,84.791,84.669,85.131,84.328,84.248,84.493,83.915,84.269,85.055,84.267,84.53,84.156,85.252,88.393,111.717,105.014,119.319,124.967,null,null,90.36,88.006,86.509,85.286,84.391,85.296,129.449,125.095,142.964,85.676,83.884,82.876,83.106,82.453,82.29,82.241,82.043,82.306,82.38,82.251,82.246,82.291,82.005,81.862,81.782,81.551,81.331,81.336,81.069,81.232,81.029,80.99,81.111,80.472,81.554,81.322],
+  nor_laps:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69],
+  nor_times:[91.803,86.207,85.402,85.165,85.012,84.922,85.001,84.454,84.382,84.088,84.11,84.072,84.725,84.437,84.461,84.484,83.973,84.505,84.465,84.197,83.777,83.592,83.732,83.982,84.877,85.114,86.879,115.212,122.458,117.236,126.964,null,null,96.887,89.337,87.235,85.337,85.282,93.718,116.606,125.139,137.692,91.039,85.605,84.446,84.879,84.475,83.99,83.272,83.373,83.443,83.349,83.615,82.817,82.71,82.985,82.411,82.42,82.137,81.759,81.756,82.541,81.791,81.538,81.64,82.018,81.517,81.886,81.819],
+  ver_positions:[11,10,10,10,9,8,8,8,8,7,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,4,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+  nor_positions:[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,5,4,4,4,4,5,5,5,5,5,5,5,5,5,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],
+  s1_counts:[24.72,28.87,27.04,19.37],
+  s2_counts:[21.24,29.67,28.74,20.35],
+  pace:{nor:84.465,ver:84.623,rus:84.464,oco:84.803}
+};
+
 // ─── APP DATA ─────────────────────────────────────────────────────────────────
 var races = [{
   id:'sgp2023', flag:'🇸🇬', year:'2023', name:'2023 Singapore Grand Prix',
@@ -322,6 +337,51 @@ var races = [{
     {drv:'HAM',col:'#00D2BE',s1:'-0.032',s2:'+0.219',s3:'-0.011',tot:'+0.176',pos:'P3',pc:'#CD7F32'},
     {drv:'ALO',col:'#358C75',s1:'+0.312',s2:'-0.044',s3:'+0.289',tot:'+0.557',pos:'P4',pc:'#7A8FA6'}
   ]
+},{
+  id:'bra2024', flag:'🇧🇷', year:'2024', name:'2024 Brazilian Grand Prix',
+  circuit:'Interlagos, São Paulo', date:'November 3, 2024',
+  winner:'Max Verstappen', wTeam:'Red Bull Racing', tags:['Sprint Weekend','Wet Race'],
+  metrics:[
+    {val:'P1',     sub:'25 pts', label:'Verstappen',   accent:true },
+    {val:'P6',     sub:'8 pts',  label:'Norris',        accent:false},
+    {val:'Lap 27', sub:'',       label:'Safety Car',    accent:false},
+    {val:'Lap 32', sub:'',       label:'Red Flag',      accent:false},
+    {val:'Lap 28', sub:'',       label:'NOR Pit',       accent:false},
+    {val:'69',     sub:'laps',   label:'Total Laps',    accent:false}
+  ],
+  analysisCards:[
+    {
+      tag:'Pre-Race',
+      title:'The Pre-Race Context',
+      summary:'A sprint weekend with limited data. Norris led the Constructors Championship. Verstappen started 17th with nothing to lose.',
+      fullText:'The 2024 Sao Paulo Grand Prix was a sprint weekend with limited practice data and compressed preparation. Norris arrived leading the Constructors Championship battle, with McLaren needing every point. Verstappen, starting from the back due to a power unit penalty, had nothing to lose. Before the race began, a starting procedure infringement placed Norris under investigation — he entered the race already carrying a psychological burden. Interlagos is one of the few remaining tracks where overtaking is genuinely possible, meaning strategy and timing would determine everything.'
+    },
+    {
+      tag:'Race Pace',
+      title:'The First 27 Laps — Pace Analysis',
+      summary:'Norris and Russell were identical in pace. Verstappen was actually slower. The race was Norris to lose.',
+      fullText:'Clean stint analysis from laps 6 through 27 reveals the true pace hierarchy. Norris and Russell were effectively identical — separated by just 0.001 seconds per lap. Verstappen was actually slower than both McLaren and Mercedes in this phase.<table class="card-table" style="margin-top:.9rem;margin-bottom:.9rem"><thead><tr><th>Driver</th><th>Mean Lap Time</th><th>Std Dev</th></tr></thead><tbody><tr><td>NOR</td><td>84.465s</td><td>0.43s</td></tr><tr><td>RUS</td><td>84.464s</td><td>0.43s</td></tr><tr><td>VER</td><td>84.623s</td><td>0.43s</td></tr><tr><td>OCO</td><td>84.803s</td><td>0.44s</td></tr></tbody></table>Despite starting 17th, Verstappen reached 5th by lap 27 through aggressive track position management — not outright pace. Norris sat comfortably in 2nd conserving tyres. The race was his to lose.'
+    },
+    {
+      tag:'Strategy',
+      title:'The 90-Second Window',
+      summary:'Five events between laps 27 and 32 determined the race. Colapinto crash caused a Red Flag that invalidated McLaren strategy.',
+      fullText:'Between laps 27 and 32, five events unfolded in rapid succession. Lap 27: VSC triggered by the Piastri-Lawson incident. Lap 28: Safety Car deployed — McLaren pits Norris immediately. The stop itself was clean at 24.764 seconds, but Norris dropped from 2nd to 5th. Lap 29: Safety Car remained active. Lap 32: Franco Colapinto crashed his Williams at the pit entry causing a Red Flag. Under Red Flag regulations every driver can pit without losing time — a free stop for the entire field. Verstappen, who had not stopped under Safety Car, pitted and emerged with fresh intermediates. Restart order: OCO 1st, VER 2nd, GAS 3rd, NOR 4th. A reasonable and data-supported McLaren call had been retrospectively invalidated by an event nobody could have predicted.'
+    },
+    {
+      tag:'Restart',
+      title:'Restart Pace — The Hidden Problem',
+      summary:'Norris was the slowest of the four relevant cars in the final 37 laps. Verstappen was 0.875s per lap faster.',
+      fullText:'After the restart, Norris faced a more fundamental challenge than position alone. Telemetry from laps 47-69 revealed the true pace hierarchy.<table class="card-table" style="margin-top:.9rem;margin-bottom:.9rem"><thead><tr><th>Driver</th><th>Mean Clean Lap</th><th>Gap to NOR</th></tr></thead><tbody><tr><td>VER</td><td>81.702s</td><td>-0.875s</td></tr><tr><td>RUS</td><td>82.326s</td><td>-0.251s</td></tr><tr><td>OCO</td><td>82.411s</td><td>-0.166s</td></tr><tr><td>NOR</td><td>82.577s</td><td>—</td></tr></tbody></table>Norris was the slowest of the four relevant cars in the final stint. Verstappen set career-best laps at Interlagos, climbing from 2nd to 1st by lap 43 on fresher, faster tyres.'
+    },
+    {
+      tag:'Conclusion',
+      title:'Conclusion — What the Numbers Actually Say',
+      summary:'McLaren pit call was defensible. Colapinto crash was the pivotal moment. NOR win probability never exceeded 25% in any scenario.',
+      fullText:'The popular narrative — that McLaren cost Norris the victory — is only partially true. First: McLaren decision to pit under Safety Car was defensible. Without the Red Flag, NOR had 24.7% chance of winning — a genuine opportunity. Second: Colapinto crash was the pivotal moment. The Red Flag did not simply reset the race — it specifically removed the advantage McLaren purchased with their Safety Car stop, while giving Verstappen his only free pit opportunity. Third and most importantly: even in the ideal scenario, NOR win probability never exceeded 25%. Verstappen was measurably faster and Russell was an underappreciated threat. The 2024 Brazilian Grand Prix was not a strategic failure story. It was a genuinely contested race where fortune, pace and timing aligned almost perfectly for Verstappen.'
+    }
+  ],
+  sectors:[]
 }];
 
 var currentRace = null;
@@ -806,16 +866,120 @@ function buildTyreGantt(canvas) {
   });
 }
 
+// ─── BRAZIL 2024 CHART BUILDERS ───────────────────────────────────────────────
+var brazilBarLabelPlugin = {
+  id:'brazilBarLabels',
+  afterDatasetsDraw:function(chart){
+    var ctx=chart.ctx; ctx.save();
+    ctx.fillStyle='#fff'; ctx.font='bold 12px system-ui';
+    ctx.textAlign='center'; ctx.textBaseline='bottom';
+    chart.getDatasetMeta(0).data.forEach(function(bar,i){
+      ctx.fillText(chart.data.datasets[0].data[i].toFixed(1)+'%',bar.x,bar.y-5);
+    });
+    ctx.restore();
+  }
+};
+var brazilPaceLabelPlugin = {
+  id:'brazilPaceLabels',
+  afterDatasetsDraw:function(chart){
+    var ctx=chart.ctx; ctx.save();
+    ctx.fillStyle='#fff'; ctx.font='bold 11px system-ui';
+    ctx.textAlign='center'; ctx.textBaseline='bottom';
+    chart.getDatasetMeta(0).data.forEach(function(bar,i){
+      ctx.fillText(chart.data.datasets[0].data[i].toFixed(3)+'s',bar.x,bar.y-5);
+    });
+    ctx.restore();
+  }
+};
+function brazilAnns() {
+  return {
+    vsc:{type:'line',xMin:27,xMax:27,borderColor:'#FFD700',borderWidth:2,borderDash:[6,4],label:{display:true,content:'VSC',color:'#FFD700',position:'start',font:{size:10},backgroundColor:'rgba(0,0,0,0.75)',padding:4}},
+    norpit:{type:'line',xMin:28,xMax:28,borderColor:'#FF8000',borderWidth:2,borderDash:[4,3],label:{display:true,content:'NOR Pit',color:'#FF8000',position:'end',font:{size:10},backgroundColor:'rgba(0,0,0,0.75)',padding:4}},
+    redflag:{type:'line',xMin:32,xMax:32,borderColor:'#E10600',borderWidth:2,borderDash:[6,4],label:{display:true,content:'Red Flag',color:'#E10600',position:'start',font:{size:10},backgroundColor:'rgba(0,0,0,0.75)',padding:4}},
+    sc2:{type:'line',xMin:39,xMax:39,borderColor:'#FFD700',borderWidth:2,borderDash:[],label:{display:true,content:'2nd SC',color:'#FFD700',position:'end',font:{size:10},backgroundColor:'rgba(0,0,0,0.75)',padding:4}}
+  };
+}
+function buildBrazilLapTimes(canvas) {
+  var vd=brazilData.ver_times.map(function(v,i){return v!==null?{x:i+1,y:v}:null;}).filter(Boolean);
+  var nd=brazilData.nor_times.map(function(v,i){return v!==null?{x:i+1,y:v}:null;}).filter(Boolean);
+  new Chart(canvas,{type:'line',data:{datasets:[
+    {label:'VER',data:vd,borderColor:'#3671C6',backgroundColor:'rgba(54,113,198,0.08)',pointRadius:2,pointHoverRadius:5,tension:0.15,borderWidth:1.8,spanGaps:false},
+    {label:'NOR',data:nd,borderColor:'#FF8000',backgroundColor:'rgba(255,128,0,0.08)',pointRadius:2,pointHoverRadius:5,tension:0.15,borderWidth:1.8,spanGaps:false}
+  ]},options:{
+    responsive:true,maintainAspectRatio:false,
+    animation:{duration:1200,easing:'easeInOutQuart'},
+    plugins:{title:chartTitle('Lap Times — VER vs NOR (2024 Brazil GP)'),legend:chartLegend(),tooltip:chartTooltip(),annotation:{annotations:brazilAnns()}},
+    scales:{
+      x:chartScaleX({type:'linear',min:1,max:69,title:{display:true,text:'Lap Number',color:'#9BA8B7'}}),
+      y:chartScaleY({min:75,max:145,title:{display:true,text:'Lap Time (seconds)',color:'#9BA8B7'}})
+    }
+  }});
+}
+function buildBrazilPosition(canvas) {
+  var vd=brazilData.ver_positions.map(function(v,i){return{x:i+1,y:v};});
+  var nd=brazilData.nor_positions.map(function(v,i){return{x:i+1,y:v};});
+  new Chart(canvas,{type:'line',data:{datasets:[
+    {label:'VER',data:vd,borderColor:'#3671C6',backgroundColor:'rgba(54,113,198,0.1)',pointRadius:2,pointHoverRadius:5,tension:0.15,borderWidth:2},
+    {label:'NOR',data:nd,borderColor:'#FF8000',backgroundColor:'rgba(255,128,0,0.1)',pointRadius:2,pointHoverRadius:5,tension:0.15,borderWidth:2}
+  ]},options:{
+    responsive:true,maintainAspectRatio:false,
+    animation:{duration:1200,easing:'easeInOutQuart'},
+    plugins:{title:chartTitle('Race Position — VER vs NOR'),legend:chartLegend(),tooltip:chartTooltip(),annotation:{annotations:brazilAnns()}},
+    scales:{
+      x:chartScaleX({type:'linear',min:1,max:69,title:{display:true,text:'Lap Number',color:'#9BA8B7'}}),
+      y:chartScaleY({reverse:true,min:1,max:15,ticks:{color:'#9BA8B7',font:{size:11},stepSize:2,callback:function(v){return 'P'+v;}},title:{display:true,text:'Position',color:'#9BA8B7'}})
+    }
+  }});
+}
+function buildBrazilSim1(canvas) {
+  new Chart(canvas,{type:'bar',data:{
+    labels:['P1','P2','P3','P4'],
+    datasets:[{data:brazilData.s1_counts,backgroundColor:['rgba(255,215,0,0.8)','rgba(192,192,192,0.8)','rgba(205,127,50,0.8)','rgba(170,170,170,0.6)'],borderColor:['#FFD700','#C0C0C0','#CD7F32','#aaaaaa'],borderWidth:1}]
+  },options:{
+    responsive:true,maintainAspectRatio:false,
+    animation:{duration:1000,easing:'easeInOutQuart'},
+    plugins:{title:chartTitle('Scenario 1: No Red Flag — NOR Finish Position (N=10,000)'),legend:{display:false},tooltip:chartTooltip()},
+    scales:{x:chartScaleX(),y:chartScaleY({min:0,max:60,title:{display:true,text:'Probability %',color:'#9BA8B7'}})}
+  },plugins:[brazilBarLabelPlugin]});
+}
+function buildBrazilSim2(canvas) {
+  new Chart(canvas,{type:'bar',data:{
+    labels:['P1','P2','P3','P4'],
+    datasets:[{data:brazilData.s2_counts,backgroundColor:['rgba(255,215,0,0.8)','rgba(192,192,192,0.8)','rgba(205,127,50,0.8)','rgba(170,170,170,0.6)'],borderColor:['#FFD700','#C0C0C0','#CD7F32','#aaaaaa'],borderWidth:1}]
+  },options:{
+    responsive:true,maintainAspectRatio:false,
+    animation:{duration:1000,easing:'easeInOutQuart'},
+    plugins:{title:chartTitle('Scenario 2: Red Flag, NOR waits — NOR Finish Position (N=10,000)'),legend:{display:false},tooltip:chartTooltip()},
+    scales:{x:chartScaleX(),y:chartScaleY({min:0,max:60,title:{display:true,text:'Probability %',color:'#9BA8B7'}})}
+  },plugins:[brazilBarLabelPlugin]});
+}
+function buildBrazilPace(canvas) {
+  new Chart(canvas,{type:'bar',data:{
+    labels:['NOR','VER','RUS','OCO'],
+    datasets:[{data:[brazilData.pace.nor,brazilData.pace.ver,brazilData.pace.rus,brazilData.pace.oco],backgroundColor:['rgba(255,128,0,0.8)','rgba(54,113,198,0.8)','rgba(0,160,198,0.8)','rgba(53,140,117,0.8)'],borderColor:['#FF8000','#3671C6','#00A0C6','#358C75'],borderWidth:1}]
+  },options:{
+    responsive:true,maintainAspectRatio:false,
+    animation:{duration:800,easing:'easeInOutQuart'},
+    plugins:{title:chartTitle('First Half Pace Comparison — Laps 6-27'),legend:{display:false},tooltip:chartTooltip()},
+    scales:{x:chartScaleX(),y:chartScaleY({min:84.0,max:85.2,title:{display:true,text:'Mean Lap Time (seconds)',color:'#9BA8B7'}})}
+  },plugins:[brazilPaceLabelPlugin]});
+}
+
 // ─── CHART OBSERVER SETUP ─────────────────────────────────────────────────────
 var CHART_BUILDERS = {
-  qualifyingLapTime: buildQualifyingLapTime,
-  sectorComparison:  buildSectorComparison,
-  raceLapTimes:      buildRaceLapTimes,
-  racePosition:      buildRacePosition,
-  tyreCompound:      buildTyreCompound,
-  monteCarlo:        buildMonteCarlo,
-  tyreDistribution:  buildTyreDistribution,
-  tyreGantt:         buildTyreGantt
+  qualifyingLapTime:   buildQualifyingLapTime,
+  sectorComparison:    buildSectorComparison,
+  raceLapTimes:        buildRaceLapTimes,
+  racePosition:        buildRacePosition,
+  tyreCompound:        buildTyreCompound,
+  monteCarlo:          buildMonteCarlo,
+  tyreDistribution:    buildTyreDistribution,
+  tyreGantt:           buildTyreGantt,
+  brazilLapTimesChart: buildBrazilLapTimes,
+  brazilPositionChart: buildBrazilPosition,
+  brazilSim1Chart:     buildBrazilSim1,
+  brazilSim2Chart:     buildBrazilSim2,
+  brazilPaceChart:     buildBrazilPace
 };
 
 function setupChartObservers() {
@@ -891,6 +1055,7 @@ function openRace(id) {
   setTimeout(function(){container.scrollIntoView({behavior:'smooth',block:'start'});}, 60);
   setTimeout(triggerMetricAnimations, 700);
   setTimeout(setupAtcObserver, 800);
+  setTimeout(setupBrazilSimMetricObserver, 800);
   setTimeout(setupChartObservers, 900);
 }
 
@@ -907,11 +1072,23 @@ function buildAnalysis(r) {
       '</div>'+
     '</div>';
 
+  var qTitle = r.id==='bra2024'
+    ? 'How Franco Colapinto Decided a Grand Prix'
+    : 'Why Verstappen Never Had a Chance';
+  var qPara = r.id==='bra2024'
+    ? 'The 2024 Brazilian Grand Prix was decided in a 90-second window between laps 27 and 32. McLaren made a defensible Safety Car call. Verstappen started 17th. Then Franco Colapinto crashed his Williams at the pit entry, triggering a Red Flag that erased McLaren\'s advantage and handed Verstappen a free pit stop. This analysis quantifies exactly how much that moment mattered.'
+    : 'Red Bull dominated the 2023 F1 season, winning 21 of 22 races. Singapore was the exception — and the data reveals exactly why. This analysis breaks down every strategic decision, lap by lap, to answer one question: was it a strategy failure, or was the race already lost before it started?';
   document.getElementById('overview-question').innerHTML =
     '<div class="ov-question">'+
-      '<div class="ov-question-title">Why Verstappen Never Had a Chance</div>'+
-      '<p class="ov-question-para">Red Bull dominated the 2023 F1 season, winning 21 of 22 races. Singapore was the exception — and the data reveals exactly why. This analysis breaks down every strategic decision, lap by lap, to answer one question: was it a strategy failure, or was the race already lost before it started?</p>'+
+      '<div class="ov-question-title">'+qTitle+'</div>'+
+      '<p class="ov-question-para">'+qPara+'</p>'+
     '</div>';
+  document.querySelector('#sec-overview .sec-sub').textContent = r.id==='bra2024'
+    ? 'Key metrics from the 2024 Brazilian Grand Prix.'
+    : 'Key metrics from the 2023 Singapore Grand Prix.';
+  document.querySelector('#sec-analytics .sec-sub').textContent = r.id==='bra2024'
+    ? 'Race Strategy and Pace Analysis'
+    : 'Qualifying session breakdown and full race analysis.';
 
   document.getElementById('metrics-grid').innerHTML = r.metrics.map(function(m){
     return '<div class="metric-card'+(m.accent?' accent':'')+'">'+
@@ -923,27 +1100,29 @@ function buildAnalysis(r) {
 
   document.getElementById('analysis-cards').innerHTML = r.analysisCards.map(function(c,i){
     var extra = '';
-    if (i === 0) {
-      extra =
-        '<table class="card-table">'+
-          '<thead><tr><th></th><th>SAI</th><th>VER</th><th>Delta</th></tr></thead>'+
-          '<tbody>'+
-            '<tr><td>Best Lap</td><td>90.984s</td><td>92.173s</td><td style="color:#E10600">+1.189s</td></tr>'+
-            '<tr><td>Sector 1</td><td>26.717s</td><td>27.255s</td><td style="color:#E10600">+0.538s</td></tr>'+
-            '<tr><td>Sector 2</td><td>38.499s</td><td>38.896s</td><td style="color:#E10600">+0.397s</td></tr>'+
-            '<tr><td>Sector 3</td><td>25.768s</td><td>26.022s</td><td style="color:#E10600">+0.254s</td></tr>'+
-            '<tr><td>Clean Laps in Q3</td><td>6</td><td>4</td><td>—</td></tr>'+
-          '</tbody>'+
-        '</table>';
-    } else if (i === 1) {
-      extra =
-        '<div class="card-timeline">'+
-          '<div class="tl-item"><div class="tl-dot"></div><span class="tl-lap">Lap 1</span><span>SAI P1, VER P10 — qualifying gap already decisive</span></div>'+
-          '<div class="tl-item"><div class="tl-dot"></div><span class="tl-lap">Lap 20</span><span>Safety Car deployed — Ferrari pits SAI immediately</span></div>'+
-          '<div class="tl-item"><div class="tl-dot"></div><span class="tl-lap">Lap 20</span><span>VER stays out, moves to P2 on old Hard tyres</span></div>'+
-          '<div class="tl-item"><div class="tl-dot"></div><span class="tl-lap">Lap 40</span><span>VER finally pits, drops to P15</span></div>'+
-          '<div class="tl-item"><div class="tl-dot"></div><span class="tl-lap">Lap 62</span><span>SAI wins, VER finishes P5</span></div>'+
-        '</div>';
+    if (r.id !== 'bra2024') {
+      if (i === 0) {
+        extra =
+          '<table class="card-table">'+
+            '<thead><tr><th></th><th>SAI</th><th>VER</th><th>Delta</th></tr></thead>'+
+            '<tbody>'+
+              '<tr><td>Best Lap</td><td>90.984s</td><td>92.173s</td><td style="color:#E10600">+1.189s</td></tr>'+
+              '<tr><td>Sector 1</td><td>26.717s</td><td>27.255s</td><td style="color:#E10600">+0.538s</td></tr>'+
+              '<tr><td>Sector 2</td><td>38.499s</td><td>38.896s</td><td style="color:#E10600">+0.397s</td></tr>'+
+              '<tr><td>Sector 3</td><td>25.768s</td><td>26.022s</td><td style="color:#E10600">+0.254s</td></tr>'+
+              '<tr><td>Clean Laps in Q3</td><td>6</td><td>4</td><td>—</td></tr>'+
+            '</tbody>'+
+          '</table>';
+      } else if (i === 1) {
+        extra =
+          '<div class="card-timeline">'+
+            '<div class="tl-item"><div class="tl-dot"></div><span class="tl-lap">Lap 1</span><span>SAI P1, VER P10 — qualifying gap already decisive</span></div>'+
+            '<div class="tl-item"><div class="tl-dot"></div><span class="tl-lap">Lap 20</span><span>Safety Car deployed — Ferrari pits SAI immediately</span></div>'+
+            '<div class="tl-item"><div class="tl-dot"></div><span class="tl-lap">Lap 20</span><span>VER stays out, moves to P2 on old Hard tyres</span></div>'+
+            '<div class="tl-item"><div class="tl-dot"></div><span class="tl-lap">Lap 40</span><span>VER finally pits, drops to P15</span></div>'+
+            '<div class="tl-item"><div class="tl-dot"></div><span class="tl-lap">Lap 62</span><span>SAI wins, VER finishes P5</span></div>'+
+          '</div>';
+      }
     }
     return '<div class="atc" data-idx="'+i+'">'+
       '<div class="atc-label">'+c.tag+'</div>'+
@@ -967,6 +1146,31 @@ function buildAnalysis(r) {
     '</tr>';
   }).join('');
 
+  function imgFigure(src, label) {
+    return '<figure style="margin:0;">'+
+      '<div style="background:#fff;border-radius:8px;overflow:hidden;width:100%;">'+
+        '<img src="'+src+'" style="width:100%;display:block;" alt="'+label+'">'+
+      '</div>'+
+      '<figcaption style="font-size:12px;color:#6B7E94;line-height:1.65;padding:.6rem .3rem 0;font-style:italic;">'+label+'</figcaption>'+
+    '</figure>';
+  }
+
+  if (r.id === 'bra2024') {
+    document.getElementById('analytics-content').innerHTML =
+      '<div style="display:flex;flex-direction:column;gap:2.5rem;">'+
+        '<div class="chart-section">'+
+          '<div class="chart-container" style="height:360px"><canvas data-chart="brazilLapTimesChart"></canvas></div>'+
+          '<p class="chart-caption">Lap times across all 69 laps. Yellow dashed: VSC lap 27. Orange dashed: NOR pit lap 28. Red dashed: Red Flag lap 32. Yellow solid: 2nd SC lap 39.</p>'+
+          '<div class="chart-explain"><div class="chart-explain-title">What This Chart Shows</div><div class="chart-explain-text">This chart plots VER and NOR lap times across all 69 laps. Three critical moments are marked: the VSC on lap 27, the Safety Car and NOR pit stop on lap 28, and the Red Flag on lap 32. Notice how both drivers lap times spike dramatically around laps 28-42 due to the SC and Red Flag periods. After the restart on lap 33, VER immediately begins posting faster lap times than NOR — a trend that continues to the finish.</div></div>'+
+        '</div>'+
+        '<div class="chart-section">'+
+          '<div class="chart-container" style="height:280px"><canvas data-chart="brazilPositionChart"></canvas></div>'+
+          '<p class="chart-caption">Race position across all 69 laps. VER recovered from P11 to P1 by lap 43. NOR ran P2 until pit stop window, finishing P6.</p>'+
+          '<div class="chart-explain"><div class="chart-explain-title">What This Chart Shows</div><div class="chart-explain-text">This chart tracks race positions lap by lap. NOR started P2 and held it comfortably until lap 28 when the Safety Car pit dropped him to P5. VER, starting P17, climbed steadily to P5 by lap 27 — not through outright pace but through track position management. The decisive moment: VER reaches P1 on lap 43 and never looks back. NOR finishes P6, never recovering the positions lost during the SC window.</div></div>'+
+          '<div class="chart-explain"><div class="chart-explain-title">Key Insight</div><div class="chart-explain-text">The position chart makes the strategic impact undeniable. NOR held P2 for 27 consecutive laps, then dropped to P5 in a single lap due to the pit stop. From that moment, the gap to the front was insurmountable on a circuit where overtaking is genuinely difficult.</div></div>'+
+        '</div>'+
+      '</div>';
+  } else {
   document.getElementById('analytics-content').innerHTML =
     '<div class="an-subtabs">'+
       '<button class="an-stab active" id="an-stab-qualifying" onclick="switchAnalyticsTab(\'qualifying\')">Qualifying</button>'+
@@ -1024,37 +1228,102 @@ function buildAnalysis(r) {
         '<div class="chart-explain" style="margin-top:1.2rem"><div class="chart-explain-title">What the Tyre Data Tells Us</div><div class="chart-explain-text">Sainz\'s Medium-to-Hard strategy gave him 42 laps on fresh Hard tyres — enough rubber to run to the end comfortably. Verstappen\'s Hard-to-Medium strategy left him on 40-lap-old Hard tyres before switching, meaning he was managing severely degraded rubber during the critical middle phase of the race while simultaneously needing to hold position. When he finally pitted on lap 40, he had already lost the strategic window. The Medium tyres he switched to were faster — 97.945s average versus 99.352s for Sainz\'s Hards — but by then the gap was insurmountable.</div></div>'+
       '</div>'+
     '</div>';
+  }
 
   // Simulation section
-  document.getElementById('sim-metrics').innerHTML =
-    '<div class="sim-metric"><div class="sim-metric-val red">0.0%</div><div class="sim-metric-lbl">VER Win Probability</div></div>'+
-    '<div class="sim-metric"><div class="sim-metric-val">119.5s</div><div class="sim-metric-lbl">Average Gap to Sainz</div></div>'+
-    '<div class="sim-metric"><div class="sim-metric-val">73.2s</div><div class="sim-metric-lbl">Best Case Scenario</div></div>'+
-    '<div class="sim-metric"><div class="sim-metric-val">10,000</div><div class="sim-metric-lbl">Simulations Run</div></div>';
-
-  document.getElementById('sim-charts').innerHTML =
-    '<div class="chart-section">'+
-      '<div class="chart-container" style="height:320px"><canvas data-chart="monteCarlo"></canvas></div>'+
-      '<p class="chart-caption">Monte Carlo distribution (N=10,000, clean laps only). Every single simulation ends with SAI ahead. The x=0 line shows where VER would need to finish to tie — it never happened once.</p>'+
-    '</div>';
-
-  document.getElementById('sim-explanation').innerHTML =
-    '<div class="sim-section">'+
-      '<div class="sim-section-title">The Scenario We Tested</div>'+
-      '<div class="sim-section-text">The most common criticism of Red Bull after Singapore 2023 was that they should have pitted Verstappen on lap 20 when the Safety Car came out, just like Ferrari did with Sainz. We tested this scenario using Monte Carlo simulation — a statistical method that runs thousands of versions of the same scenario with slight random variations to account for real-world unpredictability.</div>'+
-    '</div>'+
-    '<div class="sim-section">'+
-      '<div class="sim-section-title">The Methodology</div>'+
-      '<div class="sim-section-text">We used FastF1 telemetry data to establish two key pace benchmarks. First, Verstappen\'s Medium tyre pace: using his actual Medium stint from laps 42–62, filtering for clean laps between 95–105 seconds, we calculated an average of 97.945s with a standard deviation of 1.866s. Second, Sainz\'s Hard tyre pace: using his Hard stint from laps 23–62, same filtering, average 99.352s with standard deviation 0.928s. Pit stop loss time was modeled as a normal distribution with mean 23.0 seconds and standard deviation 1.5 seconds, based on typical Singapore pit stop times. We then ran 10,000 simulations: in each simulation, we drew random values for pit loss time and for each of the 42 lap times (both drivers), calculated total race time for each, and recorded who finished ahead.</div>'+
-    '</div>'+
-    '<div class="sim-section">'+
-      '<div class="sim-section-title">The Results</div>'+
-      '<div class="sim-section-text">Across all 10,000 simulations, Verstappen won zero times. The average gap to Sainz was 119.5 seconds — nearly two full minutes. Even in the single best scenario out of 10,000 runs, Verstappen finished 73.2 seconds behind. The histogram shows the entire distribution sits well to the right of zero (the red dashed line), meaning in no realistic version of this scenario could Verstappen have beaten Sainz.</div>'+
-    '</div>'+
-    '<div class="sim-section">'+
-      '<div class="sim-section-title">What This Proves</div>'+
-      '<div class="sim-section-text">The simulation does not prove Red Bull made the right call by staying out — staying out and finishing P5 was worse than pitting and potentially finishing P3 or P4. What it does prove is that the popular narrative — "Red Bull threw away a win with a bad pit strategy" — is false. Verstappen could not have won this race. The 1.189 second qualifying deficit on a circuit where overtaking is impossible made victory unachievable regardless of pit timing. Singapore 2023 is a qualifying failure story, not a strategy failure story.</div>'+
-    '</div>';
+  if (r.id === 'bra2024') {
+    document.querySelector('#sec-simulations .sec-title').textContent = 'Monte Carlo Simulations — Brazil GP 2024';
+    document.querySelector('#sec-simulations .sec-sub').textContent = 'Two counterfactual scenarios modeled at 10,000 iterations each.';
+    document.getElementById('sim-metrics').innerHTML = '';
+    document.getElementById('sim-charts').innerHTML =
+      '<div style="display:flex;flex-direction:column;gap:0;">'+
+        '<div style="margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.08);">'+
+          '<div style="font-size:10px;font-weight:700;color:#E10600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.5rem;">Race Context</div>'+
+          '<div style="font-size:22px;font-weight:700;color:#fff;margin-bottom:1.1rem;line-height:1.3;">First Half Pace — Laps 6 to 27</div>'+
+          '<div style="font-size:13px;color:var(--muted);line-height:1.85;margin-bottom:1.6rem;">Before the Safety Car window opened, all four drivers ran within 0.339 seconds per lap of each other. NOR and RUS were effectively identical. This context matters for understanding what the simulations show.</div>'+
+          '<div class="chart-section">'+
+            '<div class="chart-container" style="height:260px"><canvas data-chart="brazilPaceChart"></canvas></div>'+
+            '<p class="chart-caption">Mean clean lap times laps 6-27. NOR and RUS separated by just 0.001s per lap — Russell was as dangerous as Verstappen in the simulations.</p>'+
+            '<div class="chart-explain"><div class="chart-explain-title">What This Shows</div><div class="chart-explain-text">This bar chart shows mean clean lap times for all four relevant drivers during laps 6-27, before the Safety Car window. NOR and RUS are separated by just 0.001 seconds per lap — effectively identical pace. VER was actually 0.158 seconds per lap slower than Norris in this phase. This context is critical for understanding the simulations: Russell was not a secondary threat, he was as dangerous as Verstappen.</div></div>'+
+          '</div>'+
+        '</div>'+
+        '<div style="margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.08);">'+
+          '<div style="font-size:10px;font-weight:700;color:#E10600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.5rem;">Question 1</div>'+
+          '<div style="font-size:22px;font-weight:700;color:#fff;margin-bottom:1.1rem;line-height:1.3;">What if there was no Red Flag?</div>'+
+          '<div style="font-size:13px;color:var(--muted);line-height:1.85;margin-bottom:1.6rem;">McLaren pitted Norris under the Safety Car on lap 28. This was a reasonable call — but Colapinto crash on lap 32 caused a Red Flag, giving Verstappen a free pit stop. We modeled 10,000 simulations of the scenario where no Red Flag occurred and McLaren pitted under Safety Car as they did.</div>'+
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.5rem;">'+
+            '<div class="sim-metric brazil-sim-metric-anim" data-idx="0"><div class="sim-metric-val red">24.7%</div><div class="sim-metric-lbl">NOR Win</div></div>'+
+            '<div class="sim-metric brazil-sim-metric-anim" data-idx="1"><div class="sim-metric-val">28.9%</div><div class="sim-metric-lbl">NOR 2nd</div></div>'+
+            '<div class="sim-metric brazil-sim-metric-anim" data-idx="2"><div class="sim-metric-val">27.0%</div><div class="sim-metric-lbl">NOR 3rd</div></div>'+
+            '<div class="sim-metric brazil-sim-metric-anim" data-idx="3"><div class="sim-metric-val">19.4%</div><div class="sim-metric-lbl">NOR 4th</div></div>'+
+          '</div>'+
+          '<div style="background:rgba(225,6,0,.06);border:1px solid rgba(225,6,0,.2);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.8rem;">'+
+            '<div style="font-size:10px;font-weight:700;color:#E10600;letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;">Key Finding</div>'+
+            '<div style="font-size:13px;color:var(--text);line-height:1.75;">Even without the Red Flag, NOR win probability was only 24.7%. Russell running identical lap times 2 seconds ahead at restart was as dangerous as Verstappen.</div>'+
+          '</div>'+
+          '<div class="chart-section">'+
+            '<div class="chart-container" style="height:280px"><canvas data-chart="brazilSim1Chart"></canvas></div>'+
+            '<p class="chart-caption">NOR finish position distribution — 10,000 simulations. Scenario 1: no Red Flag, McLaren pits under Safety Car on lap 28.</p>'+
+            '<div class="chart-explain"><div class="chart-explain-title">What This Shows</div><div class="chart-explain-text">Each bar represents the probability of Norris finishing in that position across 10,000 simulations. P1 is 24.7% — meaning even without the Red Flag complication, Norris had only a one-in-four chance of winning. The P2 bar at 28.9% represents simulations where Norris beats Verstappen but cannot pass Russell. This chart confirms McLaren Safety Car call was defensible — NOR had a genuine shot at the win.</div></div>'+
+          '</div>'+
+        '</div>'+
+        '<div style="margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.08);">'+
+          '<div style="font-size:10px;font-weight:700;color:#E10600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.5rem;">Question 2</div>'+
+          '<div style="font-size:22px;font-weight:700;color:#fff;margin-bottom:1.1rem;line-height:1.3;">What if Norris had not pitted on lap 28?</div>'+
+          '<div style="font-size:13px;color:var(--muted);line-height:1.85;margin-bottom:1.6rem;">The alternative was for McLaren to keep Norris out under the Safety Car, hoping for the Red Flag. If the Red Flag had occurred and Norris pitted then, he would have restarted from 1st instead of 4th. We modeled 10,000 simulations of this scenario.</div>'+
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.5rem;">'+
+            '<div class="sim-metric brazil-sim-metric-anim" data-idx="0"><div class="sim-metric-val red">21.2%</div><div class="sim-metric-lbl">NOR Win</div></div>'+
+            '<div class="sim-metric brazil-sim-metric-anim" data-idx="1"><div class="sim-metric-val">29.7%</div><div class="sim-metric-lbl">NOR 2nd</div></div>'+
+            '<div class="sim-metric brazil-sim-metric-anim" data-idx="2"><div class="sim-metric-val">28.7%</div><div class="sim-metric-lbl">NOR 3rd</div></div>'+
+            '<div class="sim-metric brazil-sim-metric-anim" data-idx="3"><div class="sim-metric-val">20.3%</div><div class="sim-metric-lbl">NOR 4th</div></div>'+
+          '</div>'+
+          '<div style="background:rgba(225,6,0,.06);border:1px solid rgba(225,6,0,.2);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.8rem;">'+
+            '<div style="font-size:10px;font-weight:700;color:#E10600;letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;">Key Finding</div>'+
+            '<div style="font-size:13px;color:var(--text);line-height:1.75;">Counterintuitively, waiting for the Red Flag produced a slightly lower win probability than the Safety Car pit. Even starting from 1st at the restart, Verstappen 0.875s per lap pace advantage over 37 laps was enough to overhaul a 5-second gap in the majority of simulations.</div>'+
+          '</div>'+
+          '<div class="chart-section">'+
+            '<div class="chart-container" style="height:280px"><canvas data-chart="brazilSim2Chart"></canvas></div>'+
+            '<p class="chart-caption">NOR finish position distribution — 10,000 simulations. Scenario 2: Red Flag occurs, McLaren waits and pits under Red Flag.</p>'+
+            '<div class="chart-explain"><div class="chart-explain-title">What This Shows</div><div class="chart-explain-text">This chart shows what happens if McLaren had kept Norris out and pitted during the Red Flag, restarting from P1. Paradoxically, the win probability drops to 21.2% — lower than Scenario 1. The reason: even with a 5-second head start, Verstappen closes the gap at 0.875 seconds per lap over 37 laps. The mathematics of pace are unforgiving. This is the most counterintuitive finding of the analysis — starting from the lead still does not guarantee a win when the car behind is significantly faster.</div></div>'+
+          '</div>'+
+        '</div>'+
+      '</div>';
+    document.getElementById('sim-explanation').innerHTML =
+      '<div class="sim-section">'+
+        '<div class="sim-section-title">The Final Verdict</div>'+
+        '<div class="sim-section-text">The data is clear. McLaren Safety Car call was not catastrophic — it was the best available decision given the information at the time. Colapinto crash was the true turning point, not the pit strategy. And in any realistic scenario, NOR win probability never exceeded 25%. Verstappen won the 2024 Brazilian Grand Prix because he was the fastest driver on track when it mattered most, because a Williams driver crashed at precisely the wrong moment for McLaren, and because Russell posed a threat that received almost no attention in post-race analysis. Sometimes you make the right call and still lose.</div>'+
+      '</div>';
+  } else {
+    document.querySelector('#sec-simulations .sec-title').textContent = 'Monte Carlo Simulation — Lap 20 Pit Scenario';
+    document.querySelector('#sec-simulations .sec-sub').textContent = '10,000-iteration simulation: what if Verstappen had pitted on lap 20 alongside Sainz?';
+    document.getElementById('sim-metrics').innerHTML =
+      '<div class="sim-metric"><div class="sim-metric-val red">0.0%</div><div class="sim-metric-lbl">VER Win Probability</div></div>'+
+      '<div class="sim-metric"><div class="sim-metric-val">119.5s</div><div class="sim-metric-lbl">Average Gap to Sainz</div></div>'+
+      '<div class="sim-metric"><div class="sim-metric-val">73.2s</div><div class="sim-metric-lbl">Best Case Scenario</div></div>'+
+      '<div class="sim-metric"><div class="sim-metric-val">10,000</div><div class="sim-metric-lbl">Simulations Run</div></div>';
+    document.getElementById('sim-charts').innerHTML =
+      '<div class="chart-section">'+
+        '<div class="chart-container" style="height:320px"><canvas data-chart="monteCarlo"></canvas></div>'+
+        '<p class="chart-caption">Monte Carlo distribution (N=10,000, clean laps only). Every single simulation ends with SAI ahead. The x=0 line shows where VER would need to finish to tie — it never happened once.</p>'+
+      '</div>';
+    document.getElementById('sim-explanation').innerHTML =
+      '<div class="sim-section">'+
+        '<div class="sim-section-title">The Scenario We Tested</div>'+
+        '<div class="sim-section-text">The most common criticism of Red Bull after Singapore 2023 was that they should have pitted Verstappen on lap 20 when the Safety Car came out, just like Ferrari did with Sainz. We tested this scenario using Monte Carlo simulation — a statistical method that runs thousands of versions of the same scenario with slight random variations to account for real-world unpredictability.</div>'+
+      '</div>'+
+      '<div class="sim-section">'+
+        '<div class="sim-section-title">The Methodology</div>'+
+        '<div class="sim-section-text">We used FastF1 telemetry data to establish two key pace benchmarks. First, Verstappen\'s Medium tyre pace: using his actual Medium stint from laps 42–62, filtering for clean laps between 95–105 seconds, we calculated an average of 97.945s with a standard deviation of 1.866s. Second, Sainz\'s Hard tyre pace: using his Hard stint from laps 23–62, same filtering, average 99.352s with standard deviation 0.928s. Pit stop loss time was modeled as a normal distribution with mean 23.0 seconds and standard deviation 1.5 seconds, based on typical Singapore pit stop times. We then ran 10,000 simulations: in each simulation, we drew random values for pit loss time and for each of the 42 lap times (both drivers), calculated total race time for each, and recorded who finished ahead.</div>'+
+      '</div>'+
+      '<div class="sim-section">'+
+        '<div class="sim-section-title">The Results</div>'+
+        '<div class="sim-section-text">Across all 10,000 simulations, Verstappen won zero times. The average gap to Sainz was 119.5 seconds — nearly two full minutes. Even in the single best scenario out of 10,000 runs, Verstappen finished 73.2 seconds behind. The histogram shows the entire distribution sits well to the right of zero (the red dashed line), meaning in no realistic version of this scenario could Verstappen have beaten Sainz.</div>'+
+      '</div>'+
+      '<div class="sim-section">'+
+        '<div class="sim-section-title">What This Proves</div>'+
+        '<div class="sim-section-text">The simulation does not prove Red Bull made the right call by staying out — staying out and finishing P5 was worse than pitting and potentially finishing P3 or P4. What it does prove is that the popular narrative — "Red Bull threw away a win with a bad pit strategy" — is false. Verstappen could not have won this race. The 1.189 second qualifying deficit on a circuit where overtaking is impossible made victory unachievable regardless of pit timing. Singapore 2023 is a qualifying failure story, not a strategy failure story.</div>'+
+      '</div>';
+  }
 }
 
 // ─── METRIC STAGGER ───────────────────────────────────────────────────────────
@@ -1076,6 +1345,20 @@ function setupAtcObserver() {
     });
   }, {threshold:0.15});
   document.querySelectorAll('.atc').forEach(function(c){io.observe(c);});
+}
+
+// ─── BRAZIL SIM METRIC OBSERVER ───────────────────────────────────────────────
+function setupBrazilSimMetricObserver() {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        var idx = parseInt(entry.target.getAttribute('data-idx')||0);
+        setTimeout(function(){entry.target.classList.add('visible');}, idx*150);
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.brazil-sim-metric-anim').forEach(function(c){io.observe(c);});
 }
 
 // ─── MODAL ────────────────────────────────────────────────────────────────────
